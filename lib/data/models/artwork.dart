@@ -17,4 +17,21 @@ class Artwork {
       imageUrl: json['imagem'],
     );
   }
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'titulo': title,
+      'descricao': description,
+      'imagem': imageUrl,
+    };
+  }
+
+  // Precisamos disso para comparar talks
+  @override
+  bool operator ==(Object other) {
+    return other is Artwork && other.id == id;
+  }
+
+  @override
+  int get hashCode => id.hashCode;
 }
